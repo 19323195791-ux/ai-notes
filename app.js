@@ -129,7 +129,7 @@ function lessonPreviewCard(record) {
       <h3>${escapeHtml(record.title)}</h3>
       <p class="lesson-summary">${escapeHtml(record.summary)}</p>
       <div class="lesson-points">
-        ${record.points.slice(0, 2).map((point) => `<span>${escapeHtml(point)}</span>`).join("")}
+        ${record.points.slice(0, 3).map((point) => `<span>${escapeHtml(point)}</span>`).join("")}
       </div>
       <div class="lesson-card-footer">
         <span>学习记录 0${record.lesson} / 03</span>

@@ -33,10 +33,10 @@ window.LEARNING_RECORDS = [
     noteId: "github-practice",
     course: "人工智能应用课",
     status: "已完成",
-    title: "学习 GitHub",
-    summary: "认识代码托管与版本管理的基本流程，理解仓库、提交和 GitHub Pages 如何协作完成发布。",
-    gain: "完成仓库创建、文件上传和 Pages 部署，知道网站代码如何从本地走向公开访问。",
-    points: ["仓库与提交", "版本管理", "GitHub Pages"],
+    title: "学习 GitHub 与 Skill",
+    summary: "使用 GitHub 管理并发布作品，同时学习用 Skill 把重复工作整理成可复用的 AI 工作流。",
+    gain: "不仅完成了网站发布，也开始理解如何把一类任务写成 Skill，让 Codex 以后都能按照同一套方法执行。",
+    points: ["仓库与提交", "GitHub Pages", "Skill 基础", "可复用工作流"],
     color: "blue",
     icon: "GH",
   },
@@ -173,19 +173,19 @@ DeepSeek API
   },
   {
     id: "github-practice",
-    title: "学习 GitHub：把网站代码变成可管理的公开作品",
-    summary: "理解仓库、提交、分支和 Pages 的作用，完成从本地文件到线上网站的发布流程。",
+    title: "学习 GitHub 与 Skill：让作品可发布，也让方法可复用",
+    summary: "理解仓库、提交、分支和 Pages 的作用，并学习用 SKILL.md 将重复任务整理成 Codex 可复用的工作流。",
     category: "发布部署",
-    tags: ["GitHub", "版本管理", "GitHub Pages"],
+    tags: ["GitHub", "GitHub Pages", "Codex Skill", "工作流"],
     date: "2026-12-07",
     updated: "2026-12-07",
-    readTime: 11,
+    readTime: 14,
     progress: 100,
     featured: true,
     icon: "GH",
     accent: "blue",
     body: `
-      <p class="lead">GitHub 不只是存放代码的地方。它记录文件如何变化，让协作者理解每次修改，也可以直接把我们做好的静态网站发布到互联网。</p>
+      <p class="lead">GitHub 让作品可以被管理和发布，Skill 则让一类工作方法可以被保存和重复使用。这两者共同解决的，是如何把一次完成的工作变成以后还能继续使用的能力。</p>
 
       <h2 id="repository">仓库是项目的家</h2>
       <p><strong>Repository</strong> 通常简称仓库，包含项目文件以及这些文件的历史记录。一个学习笔记网站可以有 HTML 页面、样式文件、交互脚本、笔记数据和说明文档。</p>
@@ -229,9 +229,46 @@ DeepSeek API
   → 等待构建
   → 验证线上页面</code></pre>
 
+      <h2 id="what-is-skill">Skill 是什么</h2>
+      <p><strong>Skill</strong> 可以理解为一套写给 AI 的专项任务说明书。它把某个工作流的适用范围、操作步骤、注意事项和可用资源放在一起；当用户的任务与 Skill 的描述匹配时，Codex 就会读取它，并按其中的方法完成工作。</p>
+      <p>普通的提示词通常只服务当前这一次对话，而 Skill 保存在文件中，可以被反复找到和复用。它解决的是“这件事我每次都希望 AI 按相同标准来做”的问题。</p>
+      <div class="article-note-grid">
+        <div><strong>一次提示词</strong><span>解决当前这一个任务</span></div>
+        <div><strong>一个 Skill</strong><span>保存一类可重复的工作流程</span></div>
+      </div>
+
+      <h2 id="skill-structure">一个 Skill 的核心结构</h2>
+      <p>Skill 通常包含一个 <code>SKILL.md</code>。文件开头的元数据说明它叫什么、适合在什么任务中使用；后面的正文保存具体步骤。复杂任务还可以附带模板、脚本或参考文档。</p>
+      <pre><code>---
+name: course-note
+description: 将课程内容整理为结构化学习笔记
+---
+
+1. 提取课程主题与核心概念
+2. 保留事实，不虚构个人经历
+3. 整理知识点、实践步骤和收获
+4. 输出到统一的笔记模板</code></pre>
+      <p><code>name</code> 和 <code>description</code> 帮助 Codex 判断何时使用这个 Skill，因此描述应该具体说明它能做什么、适用于什么场景。</p>
+
+      <h2 id="skill-writing">怎样写出可用的 Skill</h2>
+      <ul>
+        <li>只解决一类边界清晰的问题，不要把所有工作都塞进一个 Skill。</li>
+        <li>先写清输入、步骤和输出，再补充容易出错的细节。</li>
+        <li>把固定模板或重复代码放进配套资源，减少每次重新描述。</li>
+        <li>使用后检查结果，再根据真实问题持续修改说明。</li>
+        <li>使用第三方 Skill 前先查看它的说明和脚本，确认权限与安全边界。</li>
+      </ul>
+
+      <h2 id="skill-application">Skill 与 GitHub 的关系</h2>
+      <p>GitHub 保存网站和项目的历史版本，Skill 保存完成某类工作的经验。两者可以配合使用：把自建 Skill 放进仓库，就能像管理代码一样管理它的修改记录，也方便在不同设备或团队成员之间共享。</p>
+      <div class="article-callout">
+        <span>我的理解</span>
+        <p>GitHub 管理“作品怎样变化”，Skill 管理“AI 怎样做事”。前者沉淀结果，后者沉淀过程。</p>
+      </div>
+
       <h2 id="my-takeaway">本节课的收获</h2>
-      <blockquote>能把作品发布出去，才算真正走完从想法到交付的整个过程。</blockquote>
-      <p>通过 GitHub，我不只是保存了网站文件，还拥有了一条可以回看、可以继续修改、可以分享给他人的成长记录。</p>
+      <blockquote>真正可复用的不只是代码，还有完成任务的方法。</blockquote>
+      <p>通过 GitHub，我可以发布和回看网站；通过学习 Skill，我开始把“怎样整理课程笔记、怎样检查和发布网站”整理成可以重复执行的步骤。这比只得到一个成品更接近长期能力。</p>
     `,
   },
 ];
